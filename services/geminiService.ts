@@ -1,7 +1,7 @@
 import { GoogleGenAI, Type, Schema } from "@google/genai";
 import { UserInputData, GeneratedSchedule } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+
 
 const responseSchema: Schema = {
   type: Type.OBJECT,
@@ -48,6 +48,14 @@ const responseSchema: Schema = {
 };
 
 export async function generateSchedule(data: UserInputData): Promise<GeneratedSchedule> {
+  const apiKey = process.env.API_KEY;
+
+  if (!apiKey) {
+    throw new Error("Gemini API key is not configured.");
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
+
   const { weekStartDate, sleepStart, sleepEnd, fixedEvents, subjects, assignments, personalTasks } = data;
 
   // Format inputs for the prompt
